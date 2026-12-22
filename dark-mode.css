@@ -90,11 +90,55 @@
 
 /* dark mode begins */
 .dark-body { /* will not work with the "dark" class alone for some reason */
-    background-color: rgb(176, 38, 107);
+    background-color: rgb(133, 19, 76);
     color: white;
     transition: 1s;
 }
 
 .dark h1 {
     color: white;
+}
+
+#kagatsu-game {
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 450px;
+    justify-content: center;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+#kagatsu-title {
+    font-size: 60px;
+    color: rgb(137, 177, 126);
+    text-shadow: 0px 5px 2px rgba(46, 58, 0, 0.85);
+}
+
+.kagatsu-info {
+    font-size: 25px;
+}
+
+#kagatsu-button {
+    font-size: 30px;
+    background: #2e653c;
+    color: #a4dd72;
+    border: double 5px rgb(137, 177, 126);
+    margin: 0 15px;
+    transition: border 0.2s, background 0.2s, color 0.2s;
+}
+
+#kagatsu-button:hover {
+    font-size: 30px;
+    background: #a4dd72;
+    color: #2e653c;
+    border: solid 5px rgb(137, 177, 126);
+    transition: border 0.2s;
+}
+
+#inventory {
+    text-align: left;
+    margin-left: 50px;
+}
+
+#inventory-list {
+
 }

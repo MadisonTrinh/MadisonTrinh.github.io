@@ -17,7 +17,7 @@ body {
   padding: 32px 40px;
 }
 
-main {
+#index-main main {
   display: grid;
   grid-template-columns: minmax(220px, 1fr) minmax(420px, 1.6fr);
   align-items: center;
