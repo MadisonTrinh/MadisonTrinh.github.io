@@ -99,6 +99,10 @@
     color: white;
 }
 
+#dark-main {/* will not work otherwise due to cascade */
+    display: block;
+}
+
 #kagatsu-game {
     text-align: center;
     display: grid;
@@ -119,6 +123,7 @@
 
 #kagatsu-button {
     font-size: 30px;
+    font-family:'Courier New', Courier, monospace;
     background: #2e653c;
     color: #a4dd72;
     border: double 5px rgb(137, 177, 126);
@@ -140,5 +145,14 @@
 }
 
 #inventory-list {
+    font-style: italic;
+    color: #b9c8ff;
+}
 
+#crop-error {
+    color: red;
+}
+
+#crop-success {
+    color: blue;
 }
