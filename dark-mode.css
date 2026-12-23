@@ -106,9 +106,10 @@
 #kagatsu-game {
     text-align: center;
     display: grid;
-    grid-template-columns: 1fr 450px;
+    grid-template-columns: 1fr 375px;
     justify-content: center;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 0 20px;
 }
 
 #kagatsu-title {
@@ -144,15 +145,16 @@
     margin-left: 50px;
 }
 
-#inventory-list {
+#inventory-list, #offering-counter {
     font-style: italic;
+    font-size: 20px;
     color: #b9c8ff;
 }
 
-#crop-error {
+#crop-error, #offer-error, #request-error {
     color: red;
 }
 
-#crop-success {
+#crop-success, #offer-success, #request-success, #made {
     color: blue;
 }

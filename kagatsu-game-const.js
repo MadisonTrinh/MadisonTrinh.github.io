@@ -32,5 +32,56 @@ const springCrops = [
     price: 80,
     sell: 14
   },
-
+  { name: "Cursed Turnip",
+    type: "crop",
+    harvest: 8,
+    price: 0,
+    sell: 4
+  },
+  { name: "Bracken",
+    type: "forageable",
+    sell: 22
+  },
+  { name: "Butterbur",
+    type: "forageable",
+    sell: 37
+  },
+  { name: "Dandelion",
+    type: "forageable",
+    sell: 10
+  },
+  { name: "Honewort",
+    type: "forageable",
+    sell: 37
+  },
+  { name: "Horsetail",
+    type: "forageable",
+    sell: 15
+  },
+  { name: "Satsuki Trout",
+    type: "fish",
+    sell: 225
+  },
+  { name: "Crucian Carp",
+    type: "fish",
+    sell: 60
+  },
+  { name: "River Crab",
+    type: "fish",
+    sell: 105
+  },
+  { name: "Pale Chub",
+    type: "fish",
+    sell: 105
+  },
+  { name: "Pond Turtle",
+    type: "fish",
+    sell: 150
+  },
+  { name: "Empty Can",
+    type: "fish",
+    sell: 0
+  },
 ];
+
+const rareItems = ["Daruma Doll", "Japanese Doll", "Kitsune Mask", "Ghost Flower Vase", "Rat's Old Coin"];
