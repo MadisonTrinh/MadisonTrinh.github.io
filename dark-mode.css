@@ -106,7 +106,7 @@
 #kagatsu-game {
     text-align: center;
     display: grid;
-    grid-template-columns: 1fr 375px;
+    grid-template-columns: 1fr 450px;
     justify-content: center;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     margin: 0 20px;

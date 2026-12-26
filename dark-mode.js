@@ -14,7 +14,7 @@ function switchMode() {
     document.getElementById('index-main').id = 'dark-main';
 
     if (title === "a webpage just 4 me") { // kagatsu game
-      document.getElementById('dark-main').innerHTML = `
+      document.getElementById('dark-main').innerHTML = ` 
       <div id="kagatsu-game">
       <div>
         <p id="kagatsu-title">Welcome to Kagatsu Village!</p>
@@ -24,7 +24,7 @@ function switchMode() {
         <p id="village-request" class="kagatsu-info" style="font-style: italic; color: #b9c8ff;"></p>
 
         <p class="kagatsu-info">Each day, you may pick which type of item you want to obtain.</p>
-        <p class="kagatsu-info">Items will be held until sold at the end of the month.</p>
+        <p class="kagatsu-info">Items will be held until sold at the end of the season (the 28th).</p>
         <button id="kagatsu-button" onclick="getCrop();">Crops</button>
         <button id="kagatsu-button" onclick="getForageable();">Forageables</button>
         <button id="kagatsu-button" onclick="getFish();">Fish</button>
@@ -94,22 +94,33 @@ function switchMode() {
 
   }
   
-  console.log(title); //code for checking other code
+  // console.log(title); //code for checking other code
 }
 
 //KAGATSU GAME STARTS HERE
 function display() { //displays the amount when switching modes
+  var date = `Year ${currentYear} ${currentSeason} ${currentDay} ${currentDayOfWeek}`
+
   document.getElementById('money').innerHTML = `&#165; ${totalMoney}`;
-  document.getElementById('date').innerHTML = `Year ${currentYear} ${currentSeason} ${currentDay} ${currentDayOfWeek}`;
+  document.getElementById('date').innerHTML = date;
   document.getElementById('inventory-list').innerHTML = "";
   for (let i = 0; i < inventory.length; i++) {
-    document.getElementById('inventory-list').innerHTML += `<p>${inventory[i].name} x${inventory[i].quantity}</p>`;
+    if (inventory[i].name === request.crop) {
+      document.getElementById('inventory-list').innerHTML += `<p style="color: yellow;">${inventory[i].name} x${inventory[i].quantity}</p>`;
+    } else {
+      document.getElementById('inventory-list').innerHTML += `<p>${inventory[i].name} x${inventory[i].quantity}</p>`;
+    }
   }
 
   if (request === "none") {
     document.getElementById('village-request').innerHTML = '"No requests yet, come back later" - Rin';
   } else {
     document.getElementById('village-request').innerHTML = `${villager} needs ${crop} x${amountNeeded} by ${deadline}.`;
+  }
+
+  if (date !== "Year 1 Spring 1 Monday" && currentDay === 1 && moneyEarned !== 0) {
+    document.getElementById('crop-success').innerHTML = `You made &#165 ${moneyEarned} this past season!`;
+    moneyEarned = 0;
   }
 
   document.getElementById('made').innerHTML = `${offeringsMade}`;
@@ -132,8 +143,9 @@ var currentDayOfWeek = "Monday";
 var request = "none";
 var offeringsMade = 0;
 var offeringsNeeded = 3;
+var moneyEarned = 0;
 
-var totalMoney = 2800;
+var totalMoney = 0;
 var inventory = [];
 
 var villager;
@@ -144,7 +156,7 @@ var deadline;
 function getRequest() { // generates a villager request
   clear();
 
-  // if (request === "none") {
+  if (request === "none") {
     villager = villagers[Math.floor(Math.random()*villagers.length)];
 
     requestCrop();
@@ -163,16 +175,25 @@ function getRequest() { // generates a villager request
       amountNeeded: amountNeeded,
       deadline: dayPicked
     }
-  // }
+  }
 
-  // console.log(request);
+  display();
 }
 
 function requestCrop() {
   if (currentSeason === "Spring") {
-      crop = springCrops[Math.floor(Math.random()*springCrops.length)].name;
-      amountNeeded = Math.floor((Math.random()*3)+1);
-    }
+    crop = springCrops[Math.floor(Math.random()*springCrops.length)].name;
+    amountNeeded = Math.floor((Math.random()*3)+1);
+  } else if (currentSeason === "Summer") {
+    crop = summerCrops[Math.floor(Math.random()*summerCrops.length)].name;
+    amountNeeded = Math.floor((Math.random()*3)+1);
+  } else if (currentSeason === "Autumn") {
+    crop = autumnCrops[Math.floor(Math.random()*autumnCrops.length)].name;
+    amountNeeded = Math.floor((Math.random()*3)+1);
+  } else if (currentSeason === "Winter") {
+    crop = winterCrops[Math.floor(Math.random()*winterCrops.length)].name;
+    amountNeeded = Math.floor((Math.random()*3)+1);
+  }
 
   if (crop.includes("Cursed") || crop.includes("Empty Can") || crop.includes("Plastic Bag") || crop.includes("Twig") || crop.includes("Waterweed")) {
     requestCrop();
@@ -186,6 +207,24 @@ function list(itemType) { // makes an array of all the seasonal items of a certa
     for (let i = 0; i < springCrops.length; i++) {
       if (springCrops[i].type === itemType) {
         itemList.push(springCrops[i]);
+      }
+    }
+  } else if (currentSeason === "Summer") {
+    for (let i = 0; i < summerCrops.length; i++) {
+      if (summerCrops[i].type === itemType) {
+        itemList.push(summerCrops[i]);
+      }
+    }
+  } else if (currentSeason === "Autumn") {
+    for (let i = 0; i < autumnCrops.length; i++) {
+      if (autumnCrops[i].type === itemType) {
+        itemList.push(autumnCrops[i]);
+      }
+    }
+  } else if (currentSeason === "Winter") {
+    for (let i = 0; i < winterCrops.length; i++) {
+      if (winterCrops[i].type === itemType) {
+        itemList.push(winterCrops[i]);
       }
     }
   }
@@ -207,7 +246,6 @@ function getCrop() { // obtains crop type item
   }
 
   if (totalMoney >= leastCostItem.price) {
-    console.log("gate 1 breached");
     var cropObtained = listOfCrops[Math.floor((Math.random()*listOfCrops.length))];
 
     for (let i = 0; i < obscuredList.length; i++) {
@@ -224,22 +262,17 @@ function getCrop() { // obtains crop type item
       } else {
         var harvest = 1;
       }
-      document.getElementById('crop-success').innerHTML = `${cropObtained.name} x${harvest}`;
+      document.getElementById('crop-success').innerHTML = `${cropObtained.name} x${harvest}, &#165 -${cropObtained.price}`;
 
       totalMoney -= cropObtained.price;
 
       addToInventory(cropObtained.name, harvest);
 
       dayPasses();
-
-      console.log("success");
-      console.log(inventory);
     } else if (totalMoney === 0) {
       document.getElementById('crop-error').innerHTML = "You have no money to purchase seeds.";
     } else {
       obscuredList.push(cropObtained);
-      console.log("fail");
-      console.log(obscuredList);
       getCrop();
     }
   } else {
@@ -289,39 +322,56 @@ function addToInventory(name, quantity) { //modifies the inventory when a item i
       name: name,
       quantity: quantity
     }
+
     inventory.push(inventoryCrop);
+
     var count = 0;
-    // for (let i = 0; i < inventory.length; i++) {
-    //   if (inventory[i].name === inventoryCrop.name) {
-    //     count++;
-    //     if (count > 1) {
-    //       inventory[i].quantity += inventoryCrop.quantity;
-    //       inventory.pop(inventory[i]);
-    //     }
-    //   }
-    // }
+    var indexFirstMatch;
+
+    for (let i = 0; i < inventory.length; i++) {
+      if (inventory[i].name === inventoryCrop.name) {
+        count++;
+
+        if (count === 1){
+          indexFirstMatch = i;
+        } else if (count > 1) {
+          inventory[indexFirstMatch].quantity += inventoryCrop.quantity;
+          inventory.pop(inventory[i]);
+        }
+      }
+    }
 }
 
-function submitRequest() {
+function submitRequest() { //submits requests for money
   clear();
+  
+  var submitted = false;
 
   if (request !== "none") {
-    for (let i = 0; i < inventory.length; i++) {
-      if (inventory[i].name === request.crop && inventory[i].quantity === request.amountNeeded) {
-        inventory[i].quantity -= request.amountNeeded;
-        console.log(inventory[i].quantity)
-        if (inventory[i].quantity === 0) {
-          inventory.splice(i, 1);
+    if (inventory.length !== 0) {
+      for (let i = 0; i < inventory.length; i++) {
+        if (inventory[i].name === request.crop && inventory[i].quantity >= request.amountNeeded) {
+          submitted = true;
+          console.log(submitted);
+
+          inventory[i].quantity -= request.amountNeeded;
+          if (inventory[i].quantity === 0) {
+            inventory.splice(i, 1);
+          }
+
+          totalMoney += 1000;
+
+          document.getElementById('request-success').innerHTML = `${villager} gave you &#165;1000 in gratitiude!`;
+          request = "none";
+
+          display();
+        } else if (i === inventory.length - 1 && submitted === false) {
+          document.getElementById('request-error').innerHTML = "You do not have the required items.";
+          console.log(submitted);
         }
-
-        totalMoney += 1000;
-
-        document.getElementById('request-success').innerHTML = `${villager} gave you &#165;1000 in gratitiude!`;
-        request = "none";
-        document.getElementById('village-request').innerHTML = '"No requests yet, come back later" - Rin';
-      } else {
-        document.getElementById('request-error').innerHTML = "You do not have the required items.";
       }
+    } else {
+      document.getElementById('request-error').innerHTML = "You have no items to submit.";
     }
   } else {
     document.getElementById('request-error').innerHTML = "There are no requests you have volunteered for.";
@@ -330,6 +380,8 @@ function submitRequest() {
 
 function makeOffering() {
   clear();
+
+  var submitted = false;
 
   if (rareItems.length === 0) {
     document.getElementById('offer-error').innerHTML = "Do not be greedy.";
@@ -341,14 +393,16 @@ function makeOffering() {
       if (inventory[i].name.includes("Cursed")) {
         offeringsMade += inventory[i].quantity;
         inventory.splice(i, 1);
-      } else {
+
+        submitted = true;
+      } else if (i === inventory.length - 1 && submitted === false) {
         document.getElementById('offer-error').innerHTML = "You have no Cursed Crops to offer.";
       }
     }
 
     while (offeringsMade >= offeringsNeeded) {
       if (rareItems.length > 0) {
-        offeringsMade -+ offeringsNeeded;
+        offeringsMade -= offeringsNeeded;
         offeringsNeeded *= 4;
         rareItemObtained = rareItems[Math.floor(Math.random()*rareItems.length)];
         rareItems.splice(rareItems.indexOf(rareItemObtained), 1);
@@ -356,18 +410,23 @@ function makeOffering() {
       }
     }
 
+    if (rareItems.length === 0) {
+      document.getElementById('offering-counter').innerHTML = "";
+      document.getElementById('offer-success').innerHTML = "The Lord of the Pond has given you enough. With its blessing, Cursed Crops can be sold without repercussions.";
+    }
+
     display();
     console.log(rareItems)
   }
-
-  if (rareItems.length === 0) {
-    document.getElementById('offering-counter').innerHTML = "";
-    document.getElementById('offer-success').innerHTML = "The Lord of the Pond has given you enough. With its blessing, Cursed Crops can be sold without repercussions.";
-  }
 }
 
-function dayPasses() {
+function dayPasses() { //change date, money, and inventory based on different factors
   currentDay++;
+
+  if (currentDay > request.deadline) {
+    request = "none";
+  }
+
   if (currentDayOfWeek === "Monday") {
     currentDayOfWeek = "Tuesday";
   } else if (currentDayOfWeek === "Tuesday") {
@@ -384,6 +443,50 @@ function dayPasses() {
     currentDayOfWeek = "Monday";
   }
   if (currentDay === 29) {
+    for (let i = 0; i < inventory.length; i++) { //sell crops at season end
+      if (currentSeason === "Spring") {
+        for (let j = 0; j < springCrops.length; j++) {
+          if (inventory[i].name === springCrops[j].name) {
+            var match = springCrops[j];
+          }
+        }
+      } else if (currentSeason === "Summer") {
+        for (let j = 0; j < summerCrops.length; j++) {
+          if (inventory[i].name === summerCrops[j].name) {
+            var match = summerCrops[j];
+          }
+        }
+      } else if (currentSeason === "Autumn") {
+        for (let j = 0; j < autumnCrops.length; j++) {
+          if (inventory[i].name === autumnCrops[j].name) {
+            var match = autumnCrops[j];
+          }
+        }
+      } else if (currentSeason === "Winter") {
+        for (let j = 0; j < winterCrops.length; j++) {
+          if (inventory[i].name === winterCrops[j].name) {
+            var match = winterCrops[j];
+          }
+        }
+      }
+      
+      var addAmount;
+
+      if (inventory[i].name.includes("Cursed")) {
+        if (rareItems.length !== 0) {
+          addAmount = -100 * inventory[i].quantity;
+        } else {
+          addAmount= 100 * inventory[i].quantity;
+        }
+      } else {
+        addAmount = match.sell * inventory[i].quantity;
+      }
+
+      totalMoney += addAmount;
+      moneyEarned += addAmount;
+    }
+    inventory = [];
+
     if (currentSeason === "Spring") {
       currentSeason = "Summer";
     } else if (currentSeason === "Summer") {
@@ -394,24 +497,6 @@ function dayPasses() {
       currentYear++;
       currentSeason = "Spring";
     }
-    for (let i = 0; i < inventory.length; i++) { //sell crops at month end
-      for (let j = 0; j < springCrops.length; j++) {
-        if (inventory[i].name === springCrops[j].name) {
-          var match = springCrops[j];
-        }
-      }
-      
-      if (inventory[i].name.includes("Cursed")) {
-        if (rareItems.length !== 0) {
-          totalMoney -= 100 * inventory[i].quantity;
-        } else {
-          totalMoney += 100 * inventory[i].quantity;
-        }
-      } else {
-        totalMoney += match.sell * inventory[i].quantity;
-      }
-    }
-    inventory = [];
 
     currentDay = 1;
   }
