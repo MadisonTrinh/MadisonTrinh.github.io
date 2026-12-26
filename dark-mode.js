@@ -107,6 +107,8 @@ function display() { //displays the amount when switching modes
   for (let i = 0; i < inventory.length; i++) {
     if (inventory[i].name === request.crop) {
       document.getElementById('inventory-list').innerHTML += `<p style="color: yellow;">${inventory[i].name} x${inventory[i].quantity}</p>`;
+    } else if (inventory[i].name.includes("Cursed")) {
+      document.getElementById('inventory-list').innerHTML += `<p style="color: #1c005a;">${inventory[i].name} x${inventory[i].quantity}</p>`;
     } else {
       document.getElementById('inventory-list').innerHTML += `<p>${inventory[i].name} x${inventory[i].quantity}</p>`;
     }
