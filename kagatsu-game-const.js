@@ -292,6 +292,7 @@ const winterCrops = [
   },
   { name: "Cursed Napa Cabbage",
     type: "crop",
+    harvest: 8,
     price: 0,
     sell: 4
   },
